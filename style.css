@@ -11,6 +11,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow-x: clip;
 }
 
 main {
@@ -30,6 +31,17 @@ h4 {
     margin-bottom: 0.1vh;
     font-size: 17px;
 }
+
+.datawrapper-container {
+  width: 80vw;
+  box-sizing: border-box; 
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 4vh 0;
+  padding: 1rem; 
+}
+
 
 #fn {
     font-family: "Google Sans Code", "Lucida Console", monospace;
