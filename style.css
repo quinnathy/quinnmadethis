@@ -32,6 +32,13 @@ h4 {
     font-size: 17px;
 }
 
+
+sup {
+  line-height: 0;
+  font-size: 0.75em;
+}
+
+
 .datawrapper-container {
   width: 80vw;
   box-sizing: border-box; 
@@ -194,6 +201,11 @@ iframe {
 
     h3 {
         font-size: 1.5rem;
+    }
+
+    .datawrapper-container {
+        width: 100vw;
+        padding:0;
     }
 
     .tag {

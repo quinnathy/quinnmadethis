@@ -38,6 +38,11 @@ h1 {
   font-style: normal;
 }
 
+sup {
+  line-height: 0;
+  font-size: 0.5em;
+}
+
 .inlinepic {
   width: 100%;
 }
