@@ -7,18 +7,20 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 	<meta property="og:image" content="../assets/webpreview.png">
     <link rel="icon" type="image/jpg" href="../assets/star.png" />
-    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="style.css">
     <link rel="image_src" href="../assets/webpreview.png" />
-
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://unpkg.com/littlefoot/dist/littlefoot.css"/>
   </head>
   <body>
     <main>
-      <h3 style="font-size: 1.5rem;margin-top:5vh;">Data journalism portfolio <a href="/">&#8617;</a></h3>
+      <h3 style="font-size: 1.5rem;margin-top:5vh;font-family: 'Google Sans Code', 'Lucida Console', monospace;">Data journalism portfolio <a href="/">&#8617;</a></h3>
       
       <hr>
 
-      <p>Index (jump to section):</p>
+      <h4>Index (jump to section):</h4>
       <p>
         &#8690; <a href="#prometheus_jump">Prometheus, Jeff Bezos and Vik Bajaj's new AI startup</a>
         <br>
@@ -31,25 +33,42 @@
 
       <hr id="prometheus_jump">
 
-      <h4 style="margin-bottom:2vh;"><a href="https://www.fastcompany.com/91642361/PREVIEW_LINK_DO_NOT_SHARE?mvt=YziX0hGUr419" target="_blank">&#8689; Jeff Bezos’s $41 billion AI startup Prometheus is shrouded in secrecy. We found out who’s building it</a></h4>
+      <h4><a href="https://www.fastcompany.com/91642361/PREVIEW_LINK_DO_NOT_SHARE?mvt=YziX0hGUr419" target="_blank">&#8689; Jeff Bezos’s $41 billion AI startup Prometheus is shrouded in secrecy. We found out who’s building it</a></h4>
 
       <p><span class="tag" style="background-color: #E32F0B; color: white;">Fast Company Power Maps</span><span class="tag" style="background-color: #09A2DB; color: white;">Datawrapper</span><span class="tag" style="background-color: #FCB50F; color: black;">Python</span></p>
 
-      <p>There's not a lot of information about Jeff Bezos's new company, Prometheus. Bezos has described it to CNBC<sup><a href="https://www.cnbc.com/2026/05/20/bezos-blue-origin-space-data-centers.html">[1]</a></sup> as an "artificial general engineer," but simultaneously "nothing to do with robotics." Yet, in Prometheus's last funding round in June, it raised $12bn -- valuing the company at $41bn even though it's still practically stealth.</p>
+      <p>There's not a lot of information about Jeff Bezos's new company, Prometheus. Bezos has described it to CNBC<sup><a href="https://www.cnbc.com/2026/05/20/bezos-blue-origin-space-data-centers.html" target="_blank">[1]</a></sup> as an "artificial general engineer," and also "nothing to do with robotics" ... which could mean anything. Yet, in Prometheus's last funding round in June, it raised $12bn -- valuing the company at a total of $41bn despite its stealth.</p>
 
-      <p>So what is Prometheus building, exactly? There's no better way to figure that out than to look at the people behind it. Using my <a href="https://github.com/quinnathy/foolproof-but-very-slow-linkedin-query-scraper" target="_blank">Foolproof But Very Slow LinkedIn Scraper</a>, I retrieved the information of almost every publicly available Prometheus employee, and went through each individual to catalog their academic background, professional niche, and the work they do at Prometheus.</p>
+      <p>We wanted to figure out what Prometheus is building. So I looked at the people.</p>
 
-      <p>I found the typical software engineers and machine learning specialists you'd expect from an AI startup, a lot of them recruited from Foresite Labs, the incubation platform cofounded by Prometheus cofounder Vik Bajaj. Prometheus itself was incubated at Foresite Labs. An aerospace presence was also expected given Bezos's fascination with space.</p>
-
-      <p>The most surprising discoveries were the <b>computer vision</b> <a href="#fn:1">footnote</a> and <b>physical science</b> experts.</p>
 
       <div class="datawrapper-container">
         <iframe title="The Team Behind Prometheus" aria-label="Table" id="datawrapper-chart-nmP64" src="https://datawrapper.dwcdn.net/nmP64/7/" scrolling="no" frameborder="0" style="width: 0; min-width: 100% !important; border: none;" height="997" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
       </div>
 
+      <h4>Methodology</h4>
+
+      <p>I built a <a href="https://github.com/quinnathy/foolproof-but-very-slow-linkedin-query-scraper" target="_blank">Foolproof But Very Slow LinkedIn Scraper</a> (this is before I started working with 3rd party services like Apify) to retrieve the information of almost every publicly available Prometheus employee, and then I went through each individual to catalog their:</p>
+
+      <ul style="list-style: none;font-size: 1.1em;">
+        <li>&#9312; <b>Academic background:</b> What did they study in undergrad ~ post-grad?</li>
+        <li>&#9313; <b>Professional niche:</b> Especially interesting to note the different areas of science that lead into other sciences, like chemistry/math both flowing into fluid dynamics. A combination of professional niche, informed by academic background, went into determining their focus.</li>
+        <li>&#9314; <b>Their work at Prometheus:</b> Later sorted into one of ten categories.</li>
+      </ul>
+
+      <p>After collecting all my data, I loaded them into Datawrapper tables. Datawrapper tables don't natively support multiple tabs, so I hard-coded buttons through HTML & CSS, embedding them where Datawrapper chart descriptions sit. By standardizing the column widths across all the different charts, a single table now acts as a full sortable database.</p>
+
+      <h4 style="margin-top:5vh;">Findings</h4>
+
+      <p>I found the typical software engineers and machine learning specialists you'd expect from an AI startup, a lot of them recruited from Foresite Labs, the incubation platform cofounded by Prometheus cofounder Vik Bajaj. Prometheus itself was incubated at Foresite Labs. An aerospace presence was also expected, and found, given Bezos's fascination with space.</p>
+
+      <p>The most surprising discoveries were the <b>computer vision</b> <a href="#fn:1">footnote</a> and <b>physical science</b> experts. Computer vision could explain AI, and physical science could explain aerospace, but as we've barely mastered the Waymo, jumping to AI-powered spacecraft may be a bit of a leap.</p>
+
+      <p>But both of them combined could explain what Bezos meant by "artificial general engineer." Most of the computer vision experts at Prometheus also have proficiency in graphics rendering: the stuff that powers the Marvel Cinematic Universe and computer simulations. If some of the top render artists and physicists in the field put their brains together with machine learning & AI researchers, Prometheus could create <b>predictive simulation technology</b> that has to potential to revolutionize the field of engineering. It could simulate spacecraft and industrial development with top-of-the-line accuracy, or even foray into discovering new elements entirely.</p>
+
       <hr id="ipo_jump">
 
-      <h4 style="margin-bottom:3vh;">Mega IPOs (Inc. Magazine print story)</h4>
+      <h4>Mega IPOs (Inc. Magazine print story)</h4>
 
       <iframe title="The Incredible Shrinking Public Markets" aria-label="Line chart" id="datawrapper-chart-l9T9N" src="https://datawrapper.dwcdn.net/l9T9N/2/" scrolling="no" frameborder="0" style="margin: 3vh 0;width: 0; min-width: 100% !important; border: none;" height="463" data-external="1"></iframe><script type="text/javascript">(function(){function e(){window.addEventListener(`message`,function(e){if(e.data[`datawrapper-height`]!==void 0){var t=document.querySelectorAll(`iframe`);for(var n in e.data[`datawrapper-height`])for(var r=0,i;i=t[r];r++)if(i.contentWindow===e.source){var a=e.data[`datawrapper-height`][n]+`px`;i.style.height=a}}})}e()})();</script>
 
@@ -65,7 +84,7 @@
 
       <hr id="palantir_jump">
 
-      <h4 style="margin-bottom:3vh;"><a href="
+      <h4><a href="
       https://www.fastcompany.com/91476499/inside-the-founder-factory-known-as-palantir-americas-most-polarizing-company?mvgt=HuR54IN4LdSF" target="_blank">&#8689; Palantir is still America’s most polarizing company, but its founder factory is stronger than ever</a></h4>
 
       <div class="datawrapper-container">
